@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pass Đồ Trail — Trường</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-soft: #f0efe9;
+      --text: #1c2420;
+      --text-muted: #5d6963;
+      --border: #e3e2da;
+      --primary: #1f4d3a;
+      --primary-hover: #173b2c;
+      --accent: #e85d26;
+      --accent-hover: #cf4d19;
+      --zalo: #0068ff;
+      --zalo-hover: #0054cc;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(20, 35, 28, 0.05);
+      --shadow-md: 0 10px 30px rgba(20, 35, 28, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 25, 20, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #163629 0%, #245741 60%, #2e674d 100%);
+      color: #ffffff;
+      padding: 36px 20px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .seller-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      color: #f3f7f4;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-hero:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hero-call {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(232, 93, 38, 0.35);
+    }
+
+    .btn-hero-call:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-hero-zalo {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-hero-zalo:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Filter Bar */
+    .toolbar-wrap {
+      padding: 20px 20px 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: #e6e5dd;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .item-count {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Product Grid */
+    .main-wrap {
+      padding: 16px 20px 64px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.is-sold {
+      opacity: 0.72;
+    }
+
+    /* Gallery inside Card */
+    .gallery {
+      position: relative;
+      background: #eef0ee;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery:hover .gallery-img {
+      transform: scale(1.02);
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-cat {
+      background: rgba(28, 36, 32, 0.82);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge-status {
+      background: #e6f6ec;
+      color: #146c3a;
+    }
+
+    .badge-sold {
+      background: #2b2b2b;
+      color: #fff;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .gallery-nav:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .gallery-prev { left: 10px; }
+    .gallery-next { right: 10px; }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(20, 28, 24, 0.72);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px 0;
+      overflow-x: auto;
+    }
+
+    .thumb-btn {
+      width: 54px;
+      height: 44px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      opacity: 0.65;
+      transition: all 0.15s ease;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--primary);
+      opacity: 1;
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price-pass {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price-origin {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .specs {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .spec-item {
+      display: flex;
+      gap: 8px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      min-width: 82px;
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .ref-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-buy {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-buy:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-buy:active {
+      transform: scale(0.985);
+    }
+
+    .btn-buy:disabled {
+      background: #9aa39e;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 20px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal (Buy / Contact) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 19, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .selected-product {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .selected-product-name {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .selected-product-price {
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 16px;
+      border: 1px dashed #cfd4cf;
+      border-radius: var(--radius-md);
+      background: #fbfbf8;
+      margin-bottom: 16px;
+    }
+
+    .qr-box img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .qr-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .qr-caption strong {
+      color: var(--text);
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-call {
+      background: var(--accent);
+    }
+
+    .btn-call:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-zalo {
+      background: var(--zalo);
+    }
+
+    .btn-zalo:hover {
+      background: var(--zalo-hover);
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .btn-copy:hover {
+      background: #e7e6de;
+    }
+
+    .seller-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 12, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 16px 32px;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="brand-badge">⛰️ TRAIL RUNNING GEAR • PASS ĐỒ CHÍNH HÃNG</div>
+          <h1>Góc Pass Đồ Trail — Trường</h1>
+          <p class="hero-sub">
+            Thanh lý đồ chạy trail ít dùng hoặc mới thử không hợp. Hình thật / tình trạng rõ ràng, xem trực tiếp thoải mái.
+          </p>
+          <div class="seller-meta">
+            <span class="meta-pill">📍 KĐT Sala, Q2, TP.HCM hoặc Ship</span>
+            <span class="meta-pill">📞 0979 660 050</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-hero btn-hero-call" href="tel:0979660050">📞 Gọi ngay</a>
+          <button class="btn-hero btn-hero-zalo" onclick="openContactModal(null)">💬 QR Zalo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTER TOOLBAR -->
+  <section class="toolbar-wrap">
+    <div class="container">
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills"></div>
+        <div class="item-count" id="itemCount"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <main class="main-wrap">
+    <div class="container">
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </main>
+
+  <footer>
+    Liên hệ trực tiếp <strong>Trường</strong> • SĐT / Zalo: <a href="tel:0979660050" style="text-decoration: underline;">0979 660 050</a> • KĐT Sala, Q2, TP.HCM
+  </footer>
+
+  <!-- CONTACT / BUY MODAL -->
+  <div class="modal-backdrop" id="contactModal" onclick="handleModalBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Liên hệ mua hàng</h3>
+        <button class="modal-close" onclick="closeContactModal()" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="selected-product" id="selectedProductBox" style="display: none;">
+          <div class="selected-product-name" id="modalProductName"></div>
+          <div class="selected-product-price" id="modalProductPrice"></div>
+        </div>
+
+        <div class="qr-box">
+          <img id="zaloQrImg" alt="Mã QR Zalo" />
+          <div class="qr-caption">
+            Quét mã QR bằng <strong>Zalo</strong> để nhắn tin trực tiếp với <strong>Trường</strong>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn-action btn-call" id="modalCallBtn" href="tel:0979660050">📞 Gọi 0979 660 050</a>
+          <a class="btn-action btn-zalo" id="modalZaloBtn" href="https://zalo.me/0979660050" target="_blank" rel="noopener">💬 Mở Zalo</a>
+        </div>
+
+        <button class="btn-copy" id="copyMsgBtn" onclick="copyQuickMessage()">
+          📋 Copy tin nhắn hỏi mua nhanh
+        </button>
+
+        <p class="seller-note">
+          📍 Giao dịch trực tiếp tại <strong>KĐT Sala, Q2, TP.HCM</strong> hoặc nhận <strong>Ship toàn quốc</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="handleLightboxBackdropClick(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Đóng">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" onclick="stepLightbox(-1)" aria-label="Ảnh trước">‹</button>
+    <img id="lightboxImg" alt="Xem ảnh lớn" />
+    <button class="lightbox-nav lightbox-next" id="lbNext" onclick="stepLightbox(1)" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. THÔNG TIN NGƯỜI BÁN (chỉnh sửa dễ dàng tại đây)
+    // =========================================================================
+    const SELLER = {
+      name: "Trường",
+      phoneRaw: "0979660050",
+      phoneDisplay: "0979 660 050",
+      address: "KĐT Sala, Q2, TP.HCM hoặc Ship",
+      zaloUrl: "https://zalo.me/0979660050",
+      // Nếu bạn có ảnh QR Zalo cá nhân, đặt vào thư mục images/qr-zalo.png và đổi thành "images/qr-zalo.png"
+      // Nếu để trống "", trang sẽ tự tạo mã QR dẫn thẳng tới zaloUrl ở trên.
+      customQrImage: ""
+    };
+
+    // =========================================================================
+    // 2. DANH SÁCH SẢN PHẨM PASS (thêm món mới chỉ cần copy thêm 1 khối { ... })
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: "non-adidas-climacool",
+        name: "Nón Adidas Climacool",
+        category: "Nón",
+        price: "400.000đ",
+        originalPrice: "950.000đ",
+        size: "Free size",
+        condition: "Mới 99%, đội thử không hợp",
+        note: "Còn nguyên tag das chưa cắt",
+        refLink: "https://www.adidas.com.vn/vi/mu-luoi-trai-chay-bo-5-manh-climacool/KG6012.html",
+        sold: false, // Đổi thành true khi đã bán xong
+        images: [
+          "images/non-adidas-climacool-1.jpg",
+          "images/non-adidas-climacool-2.png"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // LOGIC HIỂN THỊ & TƯƠNG TÁC
+    // =========================================================================
+    let activeCategory = "Tất cả";
+    const slideState = {}; // Lưu vị trí ảnh hiện tại của từng sản phẩm
+    let currentModalProduct = null;
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    function getQrImageUrl() {
+      if (SELLER.customQrImage) return SELLER.customQrImage;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data=${encodeURIComponent(SELLER.zaloUrl)}`;
+    }
+
+    function renderFilters() {
+      const categories = ["Tất cả", ...new Set(PRODUCTS.map(p => p.category))];
+      const container = document.getElementById("filterPills");
+      container.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const filtered = activeCategory === "Tất cả"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      const availableCount = filtered.filter(p => !p.sold).length;
+      document.getElementById("itemCount").textContent =
+        `Hiển thị ${filtered.length} món (${availableCount} món còn hàng)`;
+
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = filtered.map(product => {
+        if (slideState[product.id] === undefined) slideState[product.id] = 0;
+        const idx = slideState[product.id];
+        const hasMultiple = product.images.length > 1;
+
+        return `
+          <article class="card ${product.sold ? "is-sold" : ""}">
+            <div class="gallery">
+              <img
+                class="gallery-img"
+                id="img-${product.id}"
+                src="${product.images[idx]}"
+                alt="${product.name}"
+                onclick="openLightbox('${product.id}')"
+              />
+              <div class="badge-row">
+                <span class="badge badge-cat">${product.category}</span>
+                <span class="badge ${product.sold ? "badge-sold" : "badge-status"}">
+                  ${product.sold ? "Đã bán" : "Còn hàng"}
+                </span>
+              </div>
+              ${hasMultiple ? `
+                <button class="gallery-nav gallery-prev" onclick="changeSlide('${product.id}', -1)" aria-label="Ảnh trước">‹</button>
+                <button class="gallery-nav gallery-next" onclick="changeSlide('${product.id}', 1)" aria-label="Ảnh sau">›</button>
+                <span class="gallery-counter" id="counter-${product.id}">${idx + 1} / ${product.images.length}</span>
+              ` : ""}
+            </div>
+
+            ${hasMultiple ? `
+              <div class="thumbs" id="thumbs-${product.id}">
+                ${product.images.map((src, i) => `
+                  <button class="thumb-btn ${i === idx ? "active" : ""}" onclick="goToSlide('${product.id}', ${i})">
+                    <img src="${src}" alt="${product.name} ảnh ${i + 1}" />
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="card-body">
+              <h2 class="product-title">${product.name}</h2>
+              <div class="price-row">
+                <span class="price-pass">${product.price}</span>
+                ${product.originalPrice ? `<span class="price-origin">${product.originalPrice}</span>` : ""}
+              </div>
+
+              <div class="specs">
+                <div class="spec-item">
+                  <span class="spec-label">Size:</span>
+                  <span class="spec-value">${product.size}</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Tình trạng:</span>
+                  <span class="spec-value">${product.condition}</span>
+                </div>
+                ${product.note ? `
+                  <div class="spec-item">
+                    <span class="spec-label">Ghi chú:</span>
+                    <span class="spec-value">${product.note}</span>
+                  </div>
+                ` : ""}
+              </div>
+
+              ${product.refLink ? `
+                <a class="ref-link" href="${product.refLink}" target="_blank" rel="noopener">
+                  🔗 Xem link sản phẩm chính hãng ↗
+                </a>
+              ` : ""}
+
+              <div class="card-footer">
+                <button
+                  class="btn-buy"
+                  ${product.sold ? "disabled" : ""}
+                  onclick="openContactModal('${product.id}')"
+                >
+                  ${product.sold ? "Đã bán" : "🛒 Mua ngay / Liên hệ"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function changeSlide(productId, delta) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const len = product.images.length;
+      slideState[productId] = (slideState[productId] + delta + len) % len;
+      updateSlideUI(product);
+    }
+
+    function goToSlide(productId, index) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      slideState[productId] = index;
+      updateSlideUI(product);
+    }
+
+    function updateSlideUI(product) {
+      const idx = slideState[product.id];
+      const imgEl = document.getElementById(`img-${product.id}`);
+      const counterEl = document.getElementById(`counter-${product.id}`);
+      const thumbsEl = document.getElementById(`thumbs-${product.id}`);
+
+      if (imgEl) imgEl.src = product.images[idx];
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${product.images.length}`;
+      if (thumbsEl) {
+        Array.from(thumbsEl.children).forEach((btn, i) => {
+          btn.classList.toggle("active", i === idx);
+        });
+      }
+    }
+
+    // Modal Mua hàng / QR Zalo
+    function openContactModal(productId) {
+      const product = productId ? PRODUCTS.find(p => p.id === productId) : null;
+      currentModalProduct = product;
+
+      const box = document.getElementById("selectedProductBox");
+      const titleEl = document.getElementById("modalTitle");
+      if (product) {
+        box.style.display = "flex";
+        document.getElementById("modalProductName").textContent = product.name;
+        document.getElementById("modalProductPrice").textContent = product.price;
+        titleEl.textContent = "Đặt mua / Liên hệ";
+      } else {
+        box.style.display = "none";
+        titleEl.textContent = "Kết nối Zalo / Gọi điện";
+      }
+
+      document.getElementById("zaloQrImg").src = getQrImageUrl();
+      document.getElementById("modalCallBtn").href = `tel:${SELLER.phoneRaw}`;
+      document.getElementById("modalCallBtn").textContent = `📞 Gọi ${SELLER.phoneDisplay}`;
+      document.getElementById("modalZaloBtn").href = SELLER.zaloUrl;
+      document.getElementById("copyMsgBtn").textContent = "📋 Copy tin nhắn hỏi mua nhanh";
+
+      document.getElementById("contactModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeContactModal() {
+      document.getElementById("contactModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "contactModal") closeContactModal();
+    }
+
+    function copyQuickMessage() {
+      const text = currentModalProduct
+        ? `Chào ${SELLER.name}, mình quan tâm món: ${currentModalProduct.name} (${currentModalProduct.price}). Món này còn không bạn?`
+        : `Chào ${SELLER.name}, mình muốn hỏi về đồ trail bạn đang pass.`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyMsgBtn");
+        btn.textContent = "✅ Đã copy! Dán sang Zalo để gửi ngay";
+        setTimeout(() => {
+          btn.textContent = "📋 Copy tin nhắn hỏi mua nhanh";
+        }, 2500);
+      });
+    }
+
+    // Lightbox phóng to ảnh
+    function openLightbox(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      lightboxImages = product.images;
+      lightboxIndex = slideState[productId] || 0;
+      updateLightboxUI();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateLightboxUI() {
+      document.getElementById("lightboxImg").src = lightboxImages[lightboxIndex];
+      const showNav = lightboxImages.length > 1;
+      document.getElementById("lbPrev").style.display = showNav ? "flex" : "none";
+      document.getElementById("lbNext").style.display = showNav ? "flex" : "none";
+    }
+
+    function stepLightbox(delta) {
+      lightboxIndex = (lightboxIndex + delta + lightboxImages.length) % lightboxImages.length;
+      updateLightboxUI();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleLightboxBackdropClick(e) {
+      if (e.target.id === "lightbox") closeLightbox();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeContactModal();
+        closeLightbox();
+      }
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
+
+    // Khởi tạo
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
