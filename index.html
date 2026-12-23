@@ -434,7 +434,7 @@
     .spec-label {
       color: var(--text-muted);
       font-weight: 600;
-      min-width: 82px;
+      min-width: 105px;
       flex-shrink: 0;
     }
 
@@ -873,6 +873,7 @@
         price: "400.000đ",
         originalPrice: "950.000đ",
         size: "Free size",
+        stock: 1,
         condition: "Mới 99%, đội thử không hợp",
         note: "Còn nguyên tag das chưa cắt",
         refLink: "https://www.adidas.com.vn/vi/mu-luoi-trai-chay-bo-5-manh-climacool/KG6012.html",
@@ -974,6 +975,12 @@
                   <span class="spec-label">Size:</span>
                   <span class="spec-value">${product.size}</span>
                 </div>
+                ${product.stock !== undefined ? `
+                  <div class="spec-item">
+                    <span class="spec-label">Số lượng tồn:</span>
+                    <span class="spec-value">${product.stock}</span>
+                  </div>
+                ` : ""}
                 <div class="spec-item">
                   <span class="spec-label">Tình trạng:</span>
                   <span class="spec-value">${product.condition}</span>
